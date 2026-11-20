@@ -2,14 +2,16 @@
 
 Sakura by **SoulOfSwords** supports PMX, VRM and Live2D avatars on Windows, with a companion Android app for phone tracking and controls.
 
-**Updated: 7 November 2026** · **Latest Companion, VTuber and Mobile release: 2.0**
+**Updated: 20 November 2026** · **Latest release: Sakura 2.5**
 
 ## Download
 
-- [Sakura Companion 2.0 — Windows x64 installer](https://github.com/soulofswords/Sakura-Downloads/releases/download/v2.0/Sakura-Companion-Setup-Windows-x64.exe)
-- [Sakura VTuber 2.0 — Windows x64 installer](https://github.com/soulofswords/Sakura-Downloads/releases/download/v2.0/Sakura-VTuber-Setup-Windows-x64.exe)
-- [Sakura Mobile 2.0 — Android APK](https://github.com/soulofswords/Sakura-Downloads/releases/download/v2.0/Sakura-Mobile-Android-2.0.apk)
-- [2.0 release notes and checksums](https://github.com/soulofswords/Sakura-Downloads/releases/tag/v2.0)
+- [Sakura Companion — Windows x64 installer](https://github.com/soulofswords/Sakura-Downloads/releases/latest/download/Sakura-Companion-Setup-Windows-x64.exe)
+- [Sakura standalone VTuber — Windows x64 installer](https://github.com/soulofswords/Sakura-Downloads/releases/latest/download/Sakura-VTuber-Setup-Windows-x64.exe)
+- [Sakura Mobile Unity preview — Android ARM64 APK](https://github.com/soulofswords/Sakura-Downloads/releases/latest/download/Sakura-Mobile-Unity-Android-ARM64.apk)
+- [Release notes and checksums](https://github.com/soulofswords/Sakura-Downloads/releases/latest)
+
+Sakura 2.5 is the Unity release. The Windows editions install separately and start with their own libraries and settings. The Android Unity preview installs alongside the older Android app.
 
 ## What changed in 2.0
 
@@ -38,7 +40,7 @@ Sakura by **SoulOfSwords** supports PMX, VRM and Live2D avatars on Windows, with
 
 Standalone VTuber provides avatar tracking, customization, streaming output, Chat Reader and voice-changing tools. Companion AI and Agent tasks are separate features of the Companion edition; they are not enabled in standalone VTuber.
 
-## Audit status and remaining limits
+## 2.0 audit status
 
 The twelve memory/parser findings are fixed in the 7 November Windows refresh. The audit reproductions are enforced during builds, and both extracted installers check the compiled memory code. Earlier deleted or incorrectly merged facts cannot be recovered automatically. Use dedicated settings fields for credentials. Physical microphone, camera, phone and mixed-DPI behavior still need hardware testing. See the release notes and checksums for the exact refreshed downloads.
 
@@ -46,14 +48,14 @@ The twelve memory/parser findings are fixed in the 7 November Windows refresh. T
 
 No personal character models or imported RVC voice weights are bundled. Import your own permitted files or use the authenticated cloud library. Accounts, MCP connections, owner cloud-storage sessions, API keys and conversations are not distributed with the installer.
 
-Windows x64 is required for this installer. Android requires Android 9+ and a current Android System WebView. Windows is unsigned, and the APK uses the existing local testing signing identity; the **release is not marked as a prerelease**, but those signing limits remain. Hardware support and frame rate depend on your camera, phone, GPU and model. A Mac installer is not included.
+The desktop installers require Windows x64 and are unsigned. The Android preview requires Android 9 or later on an ARM64 device and uses debug signing. Hardware support and frame rate depend on your camera, phone, GPU and model.
 
 The app uses a local server for its desktop interface. A localhost address is a local component of the installed app, not a public hosted service.
 
 ## Guides and support
 
-[Existing illustrated guides](https://github.com/soulofswords/Sakura-Downloads/releases/tag/v1.0.2) cover the previous release; some controls have changed in 2.0. See the current release notes for the changes.
+[The illustrated guides](https://github.com/soulofswords/Sakura-Downloads/releases/tag/v1.0.2) cover earlier builds. The current release notes cover the Unity update.
 
 Report reproducible issues through [GitHub Issues](https://github.com/soulofswords/Sakura-Downloads/issues) or [Discord](https://discord.gg/kgxeMRFWDw). Include the edition, version, hardware, model format and reproduction steps. Review logs before sharing; never post account tokens or passwords.
 
-This repository contains release artifacts and documentation. Shared application source is maintained separately; this update does not publish Companion source or claim that the public VTuber source separation is complete.
+This repository contains downloads and documentation. The Unity project lives in [Sakura-Unity](https://github.com/soulofswords/Sakura-Unity).
