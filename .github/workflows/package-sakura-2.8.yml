@@ -3,7 +3,9 @@ name: Package Sakura v2.8 Apple downloads
 on:
   push:
     branches: [release/v2.8-apple]
-    paths: ['release-tools/apple-inputs.sha256']
+    paths:
+      - '.github/workflows/package-sakura-2.8.yml'
+      - 'release-tools/apple-inputs.sha256'
 
 permissions:
   contents: write
@@ -22,17 +24,18 @@ jobs:
           - platform: iOS
             asset: Sakura-v2.8-iOS-build-input.zip
     env:
-      GH_TOKEN: ${{ github.token }}
       INPUT_ASSET: ${{ matrix.asset }}
       RELEASE_ID: '462861479'
-      IOS_PROJECT: ${{ runner.temp }}/unpacked
-      IOS_OUTPUT: ${{ runner.temp }}/xcode-build
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Verify and extract draft build input
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IOS_PROJECT: ${{ runner.temp }}/unpacked
+          IOS_OUTPUT: ${{ runner.temp }}/xcode-build
         run: |
           set -euo pipefail
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" --jq '.draft and .tag_name == "v2.8"')" == true ]]
@@ -44,6 +47,7 @@ jobs:
           awk -v asset="$INPUT_ASSET" '$2 == asset { print }' "$manifest" | shasum -a 256 --check --strict
           mkdir -p "$IOS_PROJECT" "$RUNNER_TEMP/dist"
           ditto -x -k "$INPUT_ASSET" "$IOS_PROJECT"
+          printf 'IOS_PROJECT=%s\nIOS_OUTPUT=%s\n' "$IOS_PROJECT" "$IOS_OUTPUT" >> "$GITHUB_ENV"
       - name: Package and verify both Apple silicon DMGs
         if: matrix.platform == 'macOS'
         run: |
