@@ -16,11 +16,11 @@ ditto "$bundle" "$stage/$name"
 app="$stage/$name"
 executable="$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")"
 [[ "$executable" != */* && -x "$app/Contents/MacOS/$executable" ]]
-xcrun lipo -verify_arch arm64 "$app/Contents/MacOS/$executable"
+xcrun lipo "$app/Contents/MacOS/$executable" -verify_arch arm64
 test -f "$app/Contents/Resources/Tools/backend_bridge.py"
 pmx="$(find "$app/Contents" -name libmmd_runtime_ffi.dylib -print -quit)"
 test -n "$pmx"
-xcrun lipo -verify_arch arm64 "$pmx"
+xcrun lipo "$pmx" -verify_arch arm64
 # These test images use ad-hoc signatures. Public distribution requires notarization.
 codesign --force --deep --sign - "$app"
 codesign --verify --deep --strict "$app"

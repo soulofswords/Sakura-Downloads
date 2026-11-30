@@ -4,6 +4,20 @@ set -euo pipefail
 : "${IOS_PROJECT:?Set IOS_PROJECT to the extracted Unity Xcode project folder}"
 : "${IOS_OUTPUT:?Set IOS_OUTPUT to the build output folder}"
 project="$IOS_PROJECT/Unity-iPhone.xcodeproj"
+plist="$IOS_PROJECT/Info.plist"
+if ! plutil -lint "$plist"; then
+    # Some Unity exports contain an empty XML DTD subset rejected by Xcode.
+    python3 - "$plist" <<'PY'
+import plistlib
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+path.write_bytes(plistlib.dumps(plistlib.loads(path.read_bytes()), sort_keys=False))
+PY
+    plutil -lint "$plist"
+fi
+
 build=(xcodebuild -project "$project" -scheme Unity-iPhone -configuration Release
        -destination "generic/platform=iOS" -derivedDataPath "$IOS_OUTPUT/DerivedData")
 

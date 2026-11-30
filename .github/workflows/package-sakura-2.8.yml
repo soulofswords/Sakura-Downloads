@@ -5,7 +5,7 @@ on:
     branches: [release/v2.8-apple]
     paths:
       - '.github/workflows/package-sakura-2.8.yml'
-      - 'release-tools/apple-inputs.sha256'
+      - 'release-tools/**'
 
 permissions:
   contents: write
