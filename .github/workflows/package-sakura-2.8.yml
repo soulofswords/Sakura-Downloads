@@ -1,0 +1,72 @@
+name: Package Sakura v2.8 Apple downloads
+
+on:
+  push:
+    branches: [release/v2.8-apple]
+    paths: ['release-tools/apple-inputs.sha256']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Package ${{ matrix.platform }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macOS
+            asset: Sakura-v2.8-macOS-build-input.zip
+          - platform: iOS
+            asset: Sakura-v2.8-iOS-build-input.zip
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_ASSET: ${{ matrix.asset }}
+      RELEASE_ID: '462861479'
+      IOS_PROJECT: ${{ runner.temp }}/unpacked
+      IOS_OUTPUT: ${{ runner.temp }}/xcode-build
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify and extract draft build input
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" --jq '.draft and .tag_name == "v2.8"')" == true ]]
+          id="$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets" --jq '.[] | select(.name == "'"$INPUT_ASSET"'") | .id')"
+          [[ "$id" =~ ^[0-9]+$ ]]
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "$RUNNER_TEMP/$INPUT_ASSET"
+          manifest="$GITHUB_WORKSPACE/release-tools/apple-inputs.sha256"
+          cd "$RUNNER_TEMP"
+          awk -v asset="$INPUT_ASSET" '$2 == asset { print }' "$manifest" | shasum -a 256 --check --strict
+          mkdir -p "$IOS_PROJECT" "$RUNNER_TEMP/dist"
+          ditto -x -k "$INPUT_ASSET" "$IOS_PROJECT"
+      - name: Package and verify both Apple silicon DMGs
+        if: matrix.platform == 'macOS'
+        run: |
+          set -euo pipefail
+          for edition in Companion VTuber; do
+            app="$IOS_PROJECT/Sakura $edition.app"
+            [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" == 2.8.0 ]]
+            bash release-tools/package_macos.sh "$app" "$RUNNER_TEMP/dist/Sakura-v2.8-$edition-macOS-arm64.dmg"
+          done
+      - name: Compile and verify the unsigned iPhone and iPad IPA
+        if: matrix.platform == 'iOS'
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          test -f "$IOS_PROJECT/Unity-iPhone.xcodeproj/project.pbxproj"
+          test -f "$IOS_PROJECT/Unity-iPhone/Images.xcassets/AppIcon.appiconset/Icon-AppStore-1024.png"
+          bash release-tools/ios_build.sh ipa
+          apps=("$IOS_OUTPUT/DerivedData/Build/Products/Release-iphoneos/"*.app)
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "${apps[0]}/Info.plist")" == app.sakura.mobile ]]
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "${apps[0]}/Info.plist")" == 2.8.0 ]]
+          mv "$IOS_OUTPUT/export/Sakura-Mobile-iOS-Unsigned.ipa" "$RUNNER_TEMP/dist/Sakura-v2.8-Mobile-iOS-unsigned.ipa"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Sakura-v2.8-${{ matrix.platform }}
+          path: ${{ runner.temp }}/dist/*
+          if-no-files-found: error
