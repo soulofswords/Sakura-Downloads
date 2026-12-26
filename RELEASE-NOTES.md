@@ -1,5 +1,14 @@
 # Sakura 3.1
 
+## Windows standalone VTuber refresh · 26 December 2026
+
+Close Sakura VTuber and reinstall the Windows VTuber package over your existing copy. This revision keeps the v3.1 version number. Companion and other platforms are unchanged in this refresh.
+
+- Standalone starts in tracking mode without loading a chat model.
+- PMX texture diagnostics recognize PNG shading maps stored as .spa or .sph files.
+- Improved saves on redirected Windows profiles and updated the optional RVC dependency list.
+- Updated the bundled PDF reader to 7.4.2 and removed the unused Pillow ImageMath component from the application and tracking runtimes.
+
 ## Windows Companion backend refresh · 26 December 2026
 
 Reinstall Windows Companion over your existing copy to get this revision. The version number is still 3.1.

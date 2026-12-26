@@ -5,5 +5,5 @@ c2a1331875208f1f729dfd3cf99a1bf50690b4fcfbc214f2e5f2a8a20e4a7283  Sakura-v3.1-De
 62f142da77b54a74d6e2a7faf4755e15ad88f6d4e269bccdd25df0be06cc900d  Sakura-v3.1-Mobile-Android-arm64.apk
 4b02b6c660ee8327b71080a9dd08d4c213f62ed26a6b79855bd62d4fe87db462  Sakura-v3.1-Mobile-iOS-unsigned.ipa
 75c94c7dda2b9816de7c2b61f33152cca18c8a934afb84d18af17d9887316a2d  Sakura-v3.1-VTuber-Linux-x64.tar.gz
-e5f745eae7a59735889127d342a04223d51d7dcca3172a8b236b196bb15398f6  Sakura-v3.1-VTuber-Setup-Windows-x64.exe
+7a0a4242056bcd5322b55f0690e2b03a868795e1194035f4df69d1a97b97cf0f  Sakura-v3.1-VTuber-Setup-Windows-x64.exe
 740878f4ebfec9df342a8336d09ac94444989a66281d843f253c3c6d44a05685  Sakura-v3.1-VTuber-macOS-arm64.dmg
