@@ -1,36 +1,42 @@
-# Sakura v3.0
+# Sakura 3.1
 
-**Final release • 13 December 2026**
+## Windows Companion update · 26 December 2026
 
-Already using an earlier 3.0 build? Download your edition below and install it over the same edition. The public version is still 3.0.0, so a version check will not prompt you to replace another 3.0.0 build. Back up your settings and models first.
+- Switch from streaming to local AI through **Commands → AI setup and mode selection** without the incorrect tracking warning.
+- Qwen3 local chat requests a separate spoken answer to prevent internal formatting instructions from appearing in replies.
+- Local AI runs a short background warmup to reduce delays on the first message. Startup time still depends on hardware and model size.
+
+To update an existing 3.1 installation, back up your settings and models, close Companion, download the new Windows Companion installer and install it in the same folder. The version number is unchanged. Standalone VTuber and the other platform downloads are unchanged in this refresh.
+
+## Earlier Windows startup repair
+
+If Companion or VTuber did not open, download the updated Windows installer below, close Sakura and install it in the same folder. Use the refreshed Start menu or desktop shortcut. Both shortcuts now launch Unity directly through a small helper. Setup checks two Unity startup files, and the helper explains how to repair missing or damaged startup files. The version stays at 3.1, so reinstall manually. Other platforms are unchanged.
+
+Choose **Companion** for AI chat, voice and avatar tools, or **VTuber** for standalone tracking and streaming. Install each edition in its own folder. Close Sakura before upgrading. Back up your character library and settings first.
+
+## Windows installer refresh
+
+- Companion and VTuber now open the public model library without a login. Available Live2D and PMX packages download from Google Drive through Sakura. PMX migration is partial. Only verified linked packages are listed. For larger ZIPs, open [Downloads](https://soulofswords.github.io/Sakura-website/downloads.html) and choose **Download larger Live2D and PMX models** to review the Google Drive warning before downloading.
+- Improved the Start menu shortcuts and startup window activation. Windows can still keep your current app in focus.
+- Fixed loading PNG shading maps with alternate PMX file extensions.
+
+Reinstall the Windows edition below to get this refresh if you already have 3.1. Other platform downloads are unchanged.
+
+## Avatar rigs and conversion
+
+- PMX physics repair now preserves recognized chest bones when the only issue is frequent motion or bending. The check still catches repeated invalid positions. To undo an older fix, open Model Settings → Bones, choose the affected bone and turn off Fix this bone.
+- Automatic voice matching recognizes additional Japanese and English rig names. Select a voice manually if your avatar uses a different naming convention. This changes voice selection without rewriting your model.
+- PMX → VRM → PMX conversion preserves rig metadata. When the signature and rest pose still match, Sakura can restore the original bone order, IK, rigid bodies and joints. Edited rigs or files stripped of metadata use an approximate conversion. See conversion-stats.json for the result.
+- Improved PNG decoding and texture handling during import. Backups skip linked directories on Windows.
+
+## Companion and studio
+
+- Improved Companion idle motion, voice timing, model previews and slider layout.
+- The comic reader redraws English overlays when you scroll back or capture resumes. Japanese recognition handles additional short sound effects and vertical lettering. Accuracy and speed depend on the page and your local setup. Optional recognition models are separate.
+- Updated desktop automation tools and the packaged speech and reader workers.
+
+## Other platforms
+
+Android (`Mobile-Android-arm64.apk`), iPhone and iPad (`Mobile-iOS-unsigned.ipa`), macOS (`Companion-macOS-arm64.dmg`, `VTuber-macOS-arm64.dmg`), Linux (`Companion-Linux-x64.tar.gz`, `VTuber-Linux-x64.tar.gz`), and `Desktop-Backend.zip` are included in v3.1 (carried forward from v3.0). No personal character libraries or account settings are included.
 
 **Security notice for macOS and Linux users.** Discard the previous Desktop Backend ZIP. It included local user data and a shared phone-link key. If you extracted it, stop Sakura, remove the old phone-link.key, phone-link.crt and phone-link-id.txt from the extracted Sakura folder, and pair your devices again after restarting. Replacing the ZIP alone does not remove those files. Use a fresh backend folder and import only your own data.
-
-## Final changes
-
-- Updated Companion and VTuber controls, desktop avatar activities, group chat and model handling.
-- Improved tracking, recording and Live2D rendering.
-- Added GitHub update checks across desktop and mobile platforms.
-- Replaced the desktop backend archive with a clean package.
-- Kept Android package compatibility and raised its build code to 6. The iOS IPA is unsigned and requires signing before installation.
-
-
-Sakura 3.0 adds live screen translation — the thing Google Translate's image mode does, but reading the screen as it changes instead of one screenshot at a time.
-
-## Live reader
-
-- **Translate what is on screen, frame by frame.** Point the reader at a manga page, a game, or any window; bubbles are grouped and translated as they change, not per screenshot.
-- **Bubble-aware OCR.** Nearby text blocks are merged into one bubble before translation, so a wrapped line arrives as one sentence instead of three fragments.
-- **Nothing is written to disk.** Frames, crops and translations live in RAM only and are dropped when the reader stops. No screenshots, no temp files, no local translation history.
-- **It only reads the region you pick**, so the vision model is never handed a full desktop.
-
-## Companion UI
-
-- Compact layout rebuilt for phone-width windows: the dock, footer and quick controls are finger-sized instead of mouse-sized, and the panel no longer shrinks to half scale below 760 px.
-- The footer stacks its status pill above the mode switches in narrow windows instead of truncating it.
-
-## Fixes
-
-- Oversized frames and images are rejected instead of decoded (frame byte, edge and payload limits).
-- Whitespace jitter in OCR output no longer forces a fresh translation for the same line.
-- The reader is reachable from the phone relay over the paired connection.
