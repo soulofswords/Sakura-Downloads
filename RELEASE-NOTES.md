@@ -1,6 +1,15 @@
 # Sakura 3.1
 
-## Windows Companion update · 26 December 2026
+## Windows Companion backend refresh · 26 December 2026
+
+Reinstall Windows Companion over your existing copy to get this revision. The version number is still 3.1.
+
+- More reliable skill saves, including concurrent saves, and safer credential writes on redirected Windows profiles.
+- The Agent catches more statements about work it has yet to do. Reinstalling an unchanged starter skill avoids an unnecessary rewrite.
+- PMX texture diagnostics recognize PNG shading maps in .spa and .sph files and reject references outside the model folder.
+- Updated the bundled PDF reader to 7.4.2, removed the unused Pillow ImageMath extension from the Windows runtimes and refreshed the optional RVC dependency list. Existing RVC environments are separate.
+
+## Windows Companion chat update · 26 December 2026
 
 - Switch from streaming to local AI through **Commands → AI setup and mode selection** without the incorrect tracking warning.
 - Qwen3 local chat requests a separate spoken answer to prevent internal formatting instructions from appearing in replies.

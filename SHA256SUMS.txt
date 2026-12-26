@@ -1,5 +1,5 @@
 8c97fa3e6f69c013167c4b73429e0bb9caa91625ad891686473f9a1d57ef75e9  Sakura-v3.1-Companion-Linux-x64.tar.gz
-63fc2ca07e8560c940d0c5243ff584d4f1e8f66bb098aa8d4aa23ccf9dcdf8d4  Sakura-v3.1-Companion-Setup-Windows-x64.exe
+fb213a66a60777ce97d907a7013de6ef718b914b6ffd645f5c3a7c602fc5c719  Sakura-v3.1-Companion-Setup-Windows-x64.exe
 55d9e18d60784bac3c86ceadb0f730b50c53f632d7d6631b87ddedf42f53a9d6  Sakura-v3.1-Companion-macOS-arm64.dmg
 c2a1331875208f1f729dfd3cf99a1bf50690b4fcfbc214f2e5f2a8a20e4a7283  Sakura-v3.1-Desktop-Backend.zip
 62f142da77b54a74d6e2a7faf4755e15ad88f6d4e269bccdd25df0be06cc900d  Sakura-v3.1-Mobile-Android-arm64.apk
