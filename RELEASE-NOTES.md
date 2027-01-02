@@ -1,60 +1,29 @@
-# Sakura 3.1
+# Sakura 3.2
 
-## Windows standalone VTuber refresh · 26 December 2026
+## Choosing an avatar
 
-Close Sakura VTuber and reinstall the Windows VTuber package over your existing copy. This revision keeps the v3.1 version number. Companion and other platforms are unchanged in this refresh.
+Open **Models → Mascots** in Companion or standalone VTuber on Windows or Linux. Choose **Sakura Lite** for a lower memory footprint on older laptops. The original Sakura uses 8K textures on supported desktops and falls back to 4K on constrained hardware. The desktop app remembers your choice.
 
-- Standalone starts in tracking mode without loading a chat model.
-- PMX texture diagnostics recognize PNG shading maps stored as .spa or .sph files.
-- Improved saves on redirected Windows profiles and updated the optional RVC dependency list.
-- Updated the bundled PDF reader to 7.4.2 and removed the unused Pillow ImageMath component from the application and tracking runtimes.
+Sakura Lite includes 1,114 meshes, five texture pages up to 2K, 117 expression entries and 49 motion entries. The optional reference wardrobe packs are separate. Android uses Lite by default.
 
-## Windows Companion backend refresh · 26 December 2026
+## Companion
 
-Reinstall Windows Companion over your existing copy to get this revision. The version number is still 3.1.
+- Resize the chat window, copy the whole conversation and reopen saved history after restarting.
+- Local chat now warms up through Ollama's chat interface. With automatic routing enabled, supported setups can keep a smaller Qwen model ready while ComfyUI renders.
+- Agent mode adds connection settings and a media gallery. Image and video generation can use local ComfyUI workflows or a configured Gemini account. Cloud generation can incur provider charges.
+- Live2D imports read matching VTube Studio profiles and expression files. Keep the model folder together when importing it.
 
-- More reliable skill saves, including concurrent saves, and safer credential writes on redirected Windows profiles.
-- The Agent catches more statements about work it has yet to do. Reinstalling an unchanged starter skill avoids an unnecessary rewrite.
-- PMX texture diagnostics recognize PNG shading maps in .spa and .sph files and reject references outside the model folder.
-- Updated the bundled PDF reader to 7.4.2, removed the unused Pillow ImageMath extension from the Windows runtimes and refreshed the optional RVC dependency list. Existing RVC environments are separate.
+## Installing and upgrading
 
-## Windows Companion chat update · 26 December 2026
+- Back up custom models and settings, close Sakura, then install the matching Windows edition in its existing folder. Keep Companion and VTuber in separate folders.
+- Windows installers are unsigned. Compare the SHA-256 digest with the published checksum list before installing.
+- Android requires ARM64 and Android 9 or later. This preview uses the same Android debug signing certificate as the previous download.
+- Linux x64 requires the matching Desktop Backend ZIP. Follow the README in the ZIP before starting the player.
+- The previous macOS and iOS downloads remain on the [3.1 release](https://github.com/soulofswords/Sakura-Downloads/releases/tag/v3.1). They do not include these changes.
 
-- Switch from streaming to local AI through **Commands → AI setup and mode selection** without the incorrect tracking warning.
-- Qwen3 local chat requests a separate spoken answer to prevent internal formatting instructions from appearing in replies.
-- Local AI runs a short background warmup to reduce delays on the first message. Startup time still depends on hardware and model size.
 
-To update an existing 3.1 installation, back up your settings and models, close Companion, download the new Windows Companion installer and install it in the same folder. The version number is unchanged. Standalone VTuber and the other platform downloads are unchanged in this refresh.
+## Verification
 
-## Earlier Windows startup repair
+The Unity Editor suite and targeted backend tests passed. The Windows packages were checked with isolated backend profiles. The Android signature and Linux archives were verified on Windows. Physical Android devices and a native Linux installation were not tested.
 
-If Companion or VTuber did not open, download the updated Windows installer below, close Sakura and install it in the same folder. Use the refreshed Start menu or desktop shortcut. Both shortcuts now launch Unity directly through a small helper. Setup checks two Unity startup files, and the helper explains how to repair missing or damaged startup files. The version stays at 3.1, so reinstall manually. Other platforms are unchanged.
-
-Choose **Companion** for AI chat, voice and avatar tools, or **VTuber** for standalone tracking and streaming. Install each edition in its own folder. Close Sakura before upgrading. Back up your character library and settings first.
-
-## Windows installer refresh
-
-- Companion and VTuber now open the public model library without a login. Available Live2D and PMX packages download from Google Drive through Sakura. PMX migration is partial. Only verified linked packages are listed. For larger ZIPs, open [Downloads](https://soulofswords.github.io/Sakura-website/downloads.html) and choose **Download larger Live2D and PMX models** to review the Google Drive warning before downloading.
-- Improved the Start menu shortcuts and startup window activation. Windows can still keep your current app in focus.
-- Fixed loading PNG shading maps with alternate PMX file extensions.
-
-Reinstall the Windows edition below to get this refresh if you already have 3.1. Other platform downloads are unchanged.
-
-## Avatar rigs and conversion
-
-- PMX physics repair now preserves recognized chest bones when the only issue is frequent motion or bending. The check still catches repeated invalid positions. To undo an older fix, open Model Settings → Bones, choose the affected bone and turn off Fix this bone.
-- Automatic voice matching recognizes additional Japanese and English rig names. Select a voice manually if your avatar uses a different naming convention. This changes voice selection without rewriting your model.
-- PMX → VRM → PMX conversion preserves rig metadata. When the signature and rest pose still match, Sakura can restore the original bone order, IK, rigid bodies and joints. Edited rigs or files stripped of metadata use an approximate conversion. See conversion-stats.json for the result.
-- Improved PNG decoding and texture handling during import. Backups skip linked directories on Windows.
-
-## Companion and studio
-
-- Improved Companion idle motion, voice timing, model previews and slider layout.
-- The comic reader redraws English overlays when you scroll back or capture resumes. Japanese recognition handles additional short sound effects and vertical lettering. Accuracy and speed depend on the page and your local setup. Optional recognition models are separate.
-- Updated desktop automation tools and the packaged speech and reader workers.
-
-## Other platforms
-
-Android (`Mobile-Android-arm64.apk`), iPhone and iPad (`Mobile-iOS-unsigned.ipa`), macOS (`Companion-macOS-arm64.dmg`, `VTuber-macOS-arm64.dmg`), Linux (`Companion-Linux-x64.tar.gz`, `VTuber-Linux-x64.tar.gz`), and `Desktop-Backend.zip` are included in v3.1 (carried forward from v3.0). No personal character libraries or account settings are included.
-
-**Security notice for macOS and Linux users.** Discard the previous Desktop Backend ZIP. It included local user data and a shared phone-link key. If you extracted it, stop Sakura, remove the old phone-link.key, phone-link.crt and phone-link-id.txt from the extracted Sakura folder, and pair your devices again after restarting. Replacing the ZIP alone does not remove those files. Use a fresh backend folder and import only your own data.
+The dependency audit flagged Pillow 13.0.0 (CVE-2026-137940). The affected ImageMath files are excluded from the Windows packages. Python environments installed separately can still include this module.
