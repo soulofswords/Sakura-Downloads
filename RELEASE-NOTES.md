@@ -19,11 +19,12 @@ Sakura Lite includes 1,114 meshes, five texture pages up to 2K, 117 expression e
 - Windows installers are unsigned. Compare the SHA-256 digest with the published checksum list before installing.
 - Android requires ARM64 and Android 9 or later. This preview uses the same Android debug signing certificate as the previous download.
 - Linux x64 requires the matching Desktop Backend ZIP. Follow the README in the ZIP before starting the player.
-- The previous macOS and iOS downloads remain on the [3.1 release](https://github.com/soulofswords/Sakura-Downloads/releases/tag/v3.1). They do not include these changes.
+- macOS DMGs are for Apple silicon (arm64) and are ad-hoc signed, not notarized. If macOS blocks opening, allow the app in System Settings → Privacy & Security. Use the matching Desktop Backend ZIP (`Sakura-v3.2-Desktop-Backend.zip`) and follow its README.
+- The iPhone and iPad package is an unsigned IPA (`Sakura-v3.2-Mobile-iOS-unsigned.ipa`) for sideloading with a signer such as AltStore. Signing with your own Apple ID or developer certificate is required.
 
 
 ## Verification
 
-The Unity Editor suite and targeted backend tests passed. The Windows packages were checked with isolated backend profiles. The Android signature and Linux archives were verified on Windows. Physical Android devices and a native Linux installation were not tested.
+The Unity Editor suite and targeted backend tests passed. The Windows packages were checked with isolated backend profiles. The Android signature and Linux archives were verified on Windows. The macOS 3.2 DMGs were packaged and verified on GitHub macOS runners (arm64 checks, ad-hoc codesign verification and `hdiutil verify`) and the iOS 3.2 IPA was built on a GitHub macOS runner from a fresh Unity 3.2 Xcode export and zip-verified. Physical Android devices, a native Linux installation and physical Mac, iPhone and iPad devices were not tested end-to-end.
 
 The dependency audit flagged Pillow 13.0.0 (CVE-2026-137940). The affected ImageMath files are excluded from the Windows packages. Python environments installed separately can still include this module.

@@ -1,6 +1,9 @@
 8657e7ffd060fae3577338c93b4be638006ec397f50d9e4115817d9570078e94  Sakura-v3.2-Companion-Linux-x64.tar.gz
 f60fffb08be4ba94c75b7ab1b430cab81cc8cf55747fd86f66d00d5b5dfed846  Sakura-v3.2-Companion-Setup-Windows-x64.exe
+5cac46ca5b4003d44ea2a17d76525cb9c3a83d9f1535afa0e8d48ed2b9a09f9c  Sakura-v3.2-Companion-macOS-arm64.dmg
 1cbab8bf360606181efd1c4a8d0e8197a10adb708dcf1b8777b2f29992db4e65  Sakura-v3.2-Desktop-Backend.zip
 1374a9b7cf30957218bc2c6ae71f73a67ecbc258769a362878b457e674912be4  Sakura-v3.2-Mobile-Android-arm64.apk
+8fbc3be3c538bd4391212a97b99bc2bac8dcd063def1745bc12a1149d72c698f  Sakura-v3.2-Mobile-iOS-unsigned.ipa
 740b3df893c8b8f73c2f5b77fe092b459c6fe0595389dcb4e54859083c58969d  Sakura-v3.2-VTuber-Linux-x64.tar.gz
 67bd907bfe65972e8a17bdc5b7df8ec6b11c4fbd884a5609bd9a603f7a1a6639  Sakura-v3.2-VTuber-Setup-Windows-x64.exe
+b8ba6085ce533e7098df077702741b4f6c76254318a1164d4282fb6752d6a808  Sakura-v3.2-VTuber-macOS-arm64.dmg
